@@ -1,0 +1,162 @@
+{
+  "common": {
+    "navigation": {
+      "home": "Home",
+      "problems": "Problems",
+      "contests": "Contests",
+      "ranking": "Ranking",
+      "status": "Status",
+      "login": "Login",
+      "register": "Register",
+      "logout": "Logout",
+      "profile": "Profile",
+      "settings": "Settings",
+      "admin": "Admin"
+    },
+    "actions": {
+      "submit": "Submit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "delete": "Delete",
+      "edit": "Edit",
+      "search": "Search",
+      "filter": "Filter",
+      "reset": "Reset",
+      "confirm": "Confirm",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "create": "Create",
+      "update": "Update",
+      "close": "Close"
+    },
+    "status": {
+      "loading": "Loading...",
+      "error": "Error",
+      "success": "Success",
+      "pending": "Pending",
+      "processing": "Processing..."
+    },
+    "time": {
+      "justNow": "Just now",
+      "minutesAgo": "{count} minute(s) ago",
+      "hoursAgo": "{count} hour(s) ago",
+      "daysAgo": "{count} day(s) ago",
+      "remaining": "{time} remaining"
+    },
+    "pagination": {
+      "page": "Page {current} of {total}",
+      "showingItems": "Showing {start} to {end} of {total} items",
+      "itemsPerPage": "Items per page"
+    }
+  },
+  "problem": {
+    "title": "Title",
+    "description": "Description",
+    "difficulty": {
+      "label": "Difficulty",
+      "easy": "Easy",
+      "medium": "Medium",
+      "hard": "Hard"
+    },
+    "timeLimit": "Time Limit",
+    "memoryLimit": "Memory Limit",
+    "inputFormat": "Input Format",
+    "outputFormat": "Output Format",
+    "sample": "Sample",
+    "sampleInput": "Sample Input",
+    "sampleOutput": "Sample Output",
+    "hint": "Hint",
+    "source": "Source",
+    "tags": "Tags",
+    "accepted": "Accepted",
+    "submissions": "Submissions",
+    "acceptanceRate": "Acceptance Rate"
+  },
+  "submission": {
+    "language": "Language",
+    "code": "Code",
+    "status": {
+      "pending": "Pending",
+      "judging": "Judging",
+      "accepted": "Accepted",
+      "wrongAnswer": "Wrong Answer",
+      "timeLimitExceeded": "Time Limit Exceeded",
+      "memoryLimitExceeded": "Memory Limit Exceeded",
+      "runtimeError": "Runtime Error",
+      "compileError": "Compile Error",
+      "systemError": "System Error"
+    },
+    "time": "Time",
+    "memory": "Memory",
+    "score": "Score",
+    "submitTime": "Submit Time",
+    "result": "Result"
+  },
+  "contest": {
+    "title": "Title",
+    "description": "Description",
+    "startTime": "Start Time",
+    "endTime": "End Time",
+    "duration": "Duration",
+    "status": {
+      "upcoming": "Upcoming",
+      "running": "Running",
+      "ended": "Ended"
+    },
+    "mode": {
+      "acm": "ACM",
+      "oi": "OI",
+      "ioi": "IOI"
+    },
+    "register": "Register",
+    "unregister": "Unregister",
+    "standings": "Standings",
+    "problems": "Problems",
+    "participants": "Participants"
+  },
+  "user": {
+    "username": "Username",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm Password",
+    "nickname": "Nickname",
+    "bio": "Bio",
+    "role": {
+      "user": "User",
+      "manager": "Manager",
+      "root": "Root"
+    },
+    "stats": {
+      "solved": "Solved",
+      "submissions": "Submissions",
+      "acceptanceRate": "Acceptance Rate"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "submit": "Login",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "register": {
+      "title": "Register",
+      "submit": "Create Account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "forgotPassword": {
+      "title": "Forgot Password",
+      "submit": "Reset Password"
+    }
+  },
+  "errors": {
+    "notFound": "Page not found",
+    "unauthorized": "Unauthorized access",
+    "forbidden": "Access forbidden",
+    "serverError": "Server error",
+    "networkError": "Network error",
+    "validationError": "Validation error"
+  }
+}

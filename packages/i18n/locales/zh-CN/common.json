@@ -1,0 +1,162 @@
+{
+  "common": {
+    "navigation": {
+      "home": "首页",
+      "problems": "题目",
+      "contests": "比赛",
+      "ranking": "排名",
+      "status": "状态",
+      "login": "登录",
+      "register": "注册",
+      "logout": "退出",
+      "profile": "个人中心",
+      "settings": "设置",
+      "admin": "管理"
+    },
+    "actions": {
+      "submit": "提交",
+      "save": "保存",
+      "cancel": "取消",
+      "delete": "删除",
+      "edit": "编辑",
+      "search": "搜索",
+      "filter": "筛选",
+      "reset": "重置",
+      "confirm": "确认",
+      "back": "返回",
+      "next": "下一步",
+      "previous": "上一步",
+      "create": "创建",
+      "update": "更新",
+      "close": "关闭"
+    },
+    "status": {
+      "loading": "加载中...",
+      "error": "错误",
+      "success": "成功",
+      "pending": "等待中",
+      "processing": "处理中..."
+    },
+    "time": {
+      "justNow": "刚刚",
+      "minutesAgo": "{count} 分钟前",
+      "hoursAgo": "{count} 小时前",
+      "daysAgo": "{count} 天前",
+      "remaining": "剩余 {time}"
+    },
+    "pagination": {
+      "page": "第 {current} 页，共 {total} 页",
+      "showingItems": "显示 {start} 到 {end}，共 {total} 条",
+      "itemsPerPage": "每页显示"
+    }
+  },
+  "problem": {
+    "title": "标题",
+    "description": "题目描述",
+    "difficulty": {
+      "label": "难度",
+      "easy": "简单",
+      "medium": "中等",
+      "hard": "困难"
+    },
+    "timeLimit": "时间限制",
+    "memoryLimit": "内存限制",
+    "inputFormat": "输入格式",
+    "outputFormat": "输出格式",
+    "sample": "样例",
+    "sampleInput": "样例输入",
+    "sampleOutput": "样例输出",
+    "hint": "提示",
+    "source": "来源",
+    "tags": "标签",
+    "accepted": "通过",
+    "submissions": "提交",
+    "acceptanceRate": "通过率"
+  },
+  "submission": {
+    "language": "语言",
+    "code": "代码",
+    "status": {
+      "pending": "等待评测",
+      "judging": "评测中",
+      "accepted": "通过",
+      "wrongAnswer": "答案错误",
+      "timeLimitExceeded": "超时",
+      "memoryLimitExceeded": "内存超限",
+      "runtimeError": "运行错误",
+      "compileError": "编译错误",
+      "systemError": "系统错误"
+    },
+    "time": "耗时",
+    "memory": "内存",
+    "score": "得分",
+    "submitTime": "提交时间",
+    "result": "结果"
+  },
+  "contest": {
+    "title": "比赛名称",
+    "description": "比赛描述",
+    "startTime": "开始时间",
+    "endTime": "结束时间",
+    "duration": "时长",
+    "status": {
+      "upcoming": "即将开始",
+      "running": "进行中",
+      "ended": "已结束"
+    },
+    "mode": {
+      "acm": "ACM",
+      "oi": "OI",
+      "ioi": "IOI"
+    },
+    "register": "报名",
+    "unregister": "取消报名",
+    "standings": "排行榜",
+    "problems": "题目列表",
+    "participants": "参赛者"
+  },
+  "user": {
+    "username": "用户名",
+    "email": "邮箱",
+    "password": "密码",
+    "confirmPassword": "确认密码",
+    "nickname": "昵称",
+    "bio": "个人简介",
+    "role": {
+      "user": "用户",
+      "manager": "管理员",
+      "root": "超级管理员"
+    },
+    "stats": {
+      "solved": "已解决",
+      "submissions": "提交次数",
+      "acceptanceRate": "通过率"
+    }
+  },
+  "auth": {
+    "login": {
+      "title": "登录",
+      "submit": "登录",
+      "noAccount": "还没有账号？",
+      "signUp": "立即注册"
+    },
+    "register": {
+      "title": "注册",
+      "submit": "创建账号",
+      "hasAccount": "已有账号？",
+      "signIn": "立即登录"
+    },
+    "forgotPassword": {
+      "title": "忘记密码",
+      "submit": "重置密码"
+    }
+  },
+  "errors": {
+    "notFound": "页面未找到",
+    "unauthorized": "未授权访问",
+    "forbidden": "禁止访问",
+    "serverError": "服务器错误",
+    "networkError": "网络错误",
+    "validationError": "验证错误"
+  }
+}
