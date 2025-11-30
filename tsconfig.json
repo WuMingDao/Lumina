@@ -1,0 +1,25 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "noEmit": true,
+    "declaration": true,
+    "declarationMap": true,
+    "baseUrl": ".",
+    "paths": {
+      "@luminaoj/types": ["packages/types/src"],
+      "@luminaoj/utils": ["packages/utils/src"],
+      "@luminaoj/database": ["packages/database/src"],
+      "@luminaoj/i18n": ["packages/i18n/src"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "build"]
+}
