@@ -1,0 +1,299 @@
+// Prisma schema for LuminaOJ
+// https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// User Model
+// ============================================
+
+enum UserRole {
+  USER
+  MANAGER
+  ROOT
+}
+
+enum UserStatus {
+  ACTIVE
+  BANNED
+  DELETED
+}
+
+model User {
+  id          String     @id @default(uuid())
+  username    String     @unique
+  email       String     @unique
+  password    String
+  nickname    String?
+  avatar      String?
+  role        UserRole   @default(USER)
+  status      UserStatus @default(ACTIVE)
+  bio         String?
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+  lastLoginAt DateTime?
+
+  // Relations
+  problems            Problem[]
+  submissions         Submission[]
+  contestsCreated     Contest[]
+  contestParticipants ContestParticipant[]
+
+  @@index([username])
+  @@index([email])
+}
+
+// ============================================
+// Problem Model
+// ============================================
+
+enum ProblemDifficulty {
+  EASY
+  MEDIUM
+  HARD
+}
+
+model Problem {
+  id              String            @id @default(uuid())
+  title           String
+  slug            String            @unique
+  description     String            @db.Text
+  inputFormat     String            @db.Text
+  outputFormat    String            @db.Text
+  samples         Json              // Array of {input, output}
+  hint            String?           @db.Text
+  source          String?
+  difficulty      ProblemDifficulty @default(MEDIUM)
+  timeLimit       Int               @default(1000) // milliseconds
+  memoryLimit     Int               @default(256) // MB
+  isPublic        Boolean           @default(false)
+  acceptedCount   Int               @default(0)
+  submissionCount Int               @default(0)
+  authorId        String
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+
+  // Relations
+  author          User              @relation(fields: [authorId], references: [id])
+  testCases       TestCase[]
+  tags            ProblemTag[]
+  submissions     Submission[]
+  contestProblems ContestProblem[]
+
+  @@index([slug])
+  @@index([authorId])
+  @@index([difficulty])
+  @@index([isPublic])
+}
+
+model Tag {
+  id           String       @id @default(uuid())
+  name         String       @unique
+  slug         String       @unique
+  color        String       @default("#6B7280")
+  problemCount Int          @default(0)
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+
+  // Relations
+  problems ProblemTag[]
+
+  @@index([slug])
+}
+
+model ProblemTag {
+  problemId String
+  tagId     String
+
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+  tag     Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([problemId, tagId])
+}
+
+model TestCase {
+  id             String  @id @default(uuid())
+  problemId      String
+  input          String  @db.Text
+  expectedOutput String  @db.Text
+  isExample      Boolean @default(false)
+  score          Int     @default(0)
+  order          Int     @default(0)
+
+  // Relations
+  problem Problem @relation(fields: [problemId], references: [id], onDelete: Cascade)
+
+  @@index([problemId])
+}
+
+// ============================================
+// Submission Model
+// ============================================
+
+enum Language {
+  C
+  CPP
+  JAVA
+  PYTHON
+  JAVASCRIPT
+}
+
+enum SubmissionStatus {
+  PENDING
+  JUDGING
+  ACCEPTED
+  WRONG_ANSWER
+  TIME_LIMIT_EXCEEDED
+  MEMORY_LIMIT_EXCEEDED
+  RUNTIME_ERROR
+  COMPILE_ERROR
+  SYSTEM_ERROR
+}
+
+model Submission {
+  id             String           @id @default(uuid())
+  problemId      String
+  userId         String
+  language       Language
+  code           String           @db.Text
+  status         SubmissionStatus @default(PENDING)
+  score          Int              @default(0) // 0-100
+  time           Int              @default(0) // max time in ms
+  memory         Int              @default(0) // max memory in KB
+  compileMessage String?          @db.Text
+  results        Json?            // Array of test case results
+  createdAt      DateTime         @default(now())
+  judgedAt       DateTime?
+
+  // Relations
+  problem           Problem             @relation(fields: [problemId], references: [id])
+  user              User                @relation(fields: [userId], references: [id])
+  contestSubmission ContestSubmission?
+
+  @@index([problemId])
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================
+// Contest Model
+// ============================================
+
+enum ContestMode {
+  ACM
+  OI
+  IOI
+}
+
+enum ContestVisibility {
+  PUBLIC
+  PRIVATE
+  PASSWORD
+}
+
+model Contest {
+  id                   String            @id @default(uuid())
+  title                String
+  slug                 String            @unique
+  description          String            @db.Text
+  rules                String            @db.Text
+  startTime            DateTime
+  endTime              DateTime
+  freezeTime           DateTime?
+  mode                 ContestMode       @default(ACM)
+  visibility           ContestVisibility @default(PUBLIC)
+  password             String?
+  allowRegistration    Boolean           @default(true)
+  registrationDeadline DateTime?
+  maxParticipants      Int?
+  createdBy            String
+  createdAt            DateTime          @default(now())
+  updatedAt            DateTime          @updatedAt
+
+  // Relations
+  creator      User                 @relation(fields: [createdBy], references: [id])
+  problems     ContestProblem[]
+  participants ContestParticipant[]
+  submissions  ContestSubmission[]
+  standings    ContestStanding[]
+
+  @@index([slug])
+  @@index([startTime])
+  @@index([endTime])
+}
+
+model ContestProblem {
+  id        String  @id @default(uuid())
+  contestId String
+  problemId String
+  label     String  // A, B, C, ...
+  score     Int     @default(100)
+  order     Int     @default(0)
+  color     String?
+
+  // Relations
+  contest Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  problem Problem @relation(fields: [problemId], references: [id])
+
+  @@unique([contestId, problemId])
+  @@unique([contestId, label])
+  @@index([contestId])
+}
+
+model ContestParticipant {
+  id               String    @id @default(uuid())
+  contestId        String
+  userId           String
+  registeredAt     DateTime  @default(now())
+  isVirtual        Boolean   @default(false)
+  virtualStartTime DateTime?
+
+  // Relations
+  contest Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id])
+
+  @@unique([contestId, userId])
+  @@index([contestId])
+}
+
+model ContestSubmission {
+  id           String  @id @default(uuid())
+  contestId    String
+  submissionId String  @unique
+  problemLabel String
+  score        Int     @default(0)
+  penalty      Int     @default(0) // minutes
+  isFirstSolve Boolean @default(false)
+
+  // Relations
+  submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+
+  @@index([contestId])
+}
+
+model ContestStanding {
+  id             String   @id @default(uuid())
+  contestId      String
+  userId         String
+  rank           Int
+  totalScore     Int      @default(0)
+  totalPenalty   Int      @default(0)
+  solvedCount    Int      @default(0)
+  problemResults Json     // Record of problem results
+  lastAcceptedAt DateTime?
+  updatedAt      DateTime @updatedAt
+
+  // Relations
+  contest Contest @relation(fields: [contestId], references: [id], onDelete: Cascade)
+
+  @@unique([contestId, userId])
+  @@index([contestId, rank])
+}
