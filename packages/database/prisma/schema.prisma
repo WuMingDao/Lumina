@@ -274,6 +274,7 @@ model ContestSubmission {
   isFirstSolve Boolean @default(false)
 
   // Relations
+  contest    Contest    @relation(fields: [contestId], references: [id], onDelete: Cascade)
   submission Submission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
 
   @@index([contestId])
