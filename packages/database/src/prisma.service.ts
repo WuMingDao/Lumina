@@ -15,45 +15,15 @@ export class PrismaService
 
   constructor() {
     super({
-      log: [
-        {
-          emit: 'event',
-          level: 'query',
-        },
-        {
-          emit: 'event',
-          level: 'error',
-        },
-        {
-          emit: 'event',
-          level: 'warn',
-        },
-      ],
+      log: process.env.NODE_ENV === 'development'
+        ? ['query', 'error', 'warn']
+        : ['error'],
     });
   }
 
   async onModuleInit() {
     await this.$connect();
     this.logger.log('Database connected successfully');
-
-    // Log queries in development
-    if (process.env.NODE_ENV === 'development') {
-      // @ts-ignore
-      this.$on('query', (e) => {
-        this.logger.debug(`Query: ${e.query}`);
-        this.logger.debug(`Duration: ${e.duration}ms`);
-      });
-    }
-
-    // @ts-ignore
-    this.$on('error', (e) => {
-      this.logger.error(`Database error: ${e.message}`);
-    });
-
-    // @ts-ignore
-    this.$on('warn', (e) => {
-      this.logger.warn(`Database warning: ${e.message}`);
-    });
   }
 
   async onModuleDestroy() {
@@ -67,13 +37,15 @@ export class PrismaService
     }
 
     const models = Reflect.ownKeys(this).filter(
-      (key) => key[0] !== '_' && key[0] !== '$',
+      (key) => {
+        const keyStr = String(key);
+        return keyStr[0] !== '_' && keyStr[0] !== '$';
+      },
     );
 
     return Promise.all(
       models.map((modelKey) => {
-        // @ts-ignore
-        return this[modelKey].deleteMany();
+        return (this as any)[modelKey].deleteMany();
       }),
     );
   }
