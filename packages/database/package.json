@@ -17,6 +17,7 @@
     "clean": "rm -rf dist node_modules/.prisma"
   },
   "dependencies": {
+    "@nestjs/common": "^11.0.0",
     "@prisma/client": "^6.1.0"
   },
   "devDependencies": {
